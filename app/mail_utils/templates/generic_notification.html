@@ -1,0 +1,219 @@
+<!-- Help me finalize the the code for the  email/templates/generic_notification.html and email/templates/otp_email.html -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ subject or "Notification" }}</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #f4f6f8;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #1f2937;
+      }
+
+      .wrapper {
+        width: 100%;
+        background-color: #f4f6f8;
+        padding: 32px 16px;
+      }
+
+      .container {
+        max-width: 640px;
+        margin: 0 auto;
+        background: #ffffff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+      }
+
+      .header {
+        background: #1d4ed8;
+        color: #ffffff;
+        padding: 24px 32px;
+      }
+
+      .header h1 {
+        margin: 0;
+        font-size: 24px;
+        line-height: 1.35;
+      }
+
+      .content {
+        padding: 32px;
+      }
+
+      .content p {
+        margin: 0 0 16px;
+        font-size: 15px;
+        line-height: 1.75;
+      }
+
+      .message-box {
+        margin: 20px 0 24px;
+        padding: 18px 20px;
+        background: #f8fafc;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+      }
+
+      .message-box p {
+        margin: 0;
+        white-space: pre-line;
+      }
+
+      .details-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .details-table th,
+      .details-table td {
+        text-align: left;
+        padding: 12px 14px;
+        font-size: 14px;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      .details-table th {
+        width: 35%;
+        background: #f9fafb;
+        color: #374151;
+        font-weight: 600;
+      }
+
+      .details-table tr:last-child th,
+      .details-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .button-wrap {
+        margin: 28px 0 8px;
+        text-align: center;
+      }
+
+      .button {
+        display: inline-block;
+        padding: 12px 22px;
+        background: #1d4ed8;
+        color: #ffffff !important;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        border-radius: 8px;
+      }
+
+      .footer {
+        padding: 20px 32px 28px;
+        background: #f9fafb;
+        border-top: 1px solid #e5e7eb;
+      }
+
+      .footer p {
+        margin: 0 0 8px;
+        font-size: 12px;
+        line-height: 1.6;
+        color: #6b7280;
+      }
+
+      .footer p:last-child {
+        margin-bottom: 0;
+      }
+
+      @media only screen and (max-width: 600px) {
+        .content,
+        .header,
+        .footer {
+          padding-left: 20px;
+          padding-right: 20px;
+        }
+
+        .details-table th,
+        .details-table td {
+          display: block;
+          width: 100%;
+          box-sizing: border-box;
+        }
+
+        .details-table th {
+          border-bottom: none;
+          padding-bottom: 4px;
+        }
+
+        .details-table td {
+          padding-top: 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="container">
+        <div class="header">
+          <h1>{{ subject or "Notification" }}</h1>
+        </div>
+
+        <div class="content">
+          <p>
+            Hello{% if recipient_name %} {{ recipient_name }}{% endif %},
+          </p>
+
+          {% if intro_text %}
+          <p>{{ intro_text }}</p>
+          {% endif %}
+
+          <div class="message-box">
+            <p>{{ message_body or "You have a new notification." }}</p>
+          </div>
+
+          {% if details %}
+          <table class="details-table" role="presentation">
+            <tbody>
+              {% for key, value in details.items() %}
+              <tr>
+                <th>{{ key }}</th>
+                <td>{{ value }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          {% endif %}
+
+          {% if action_url and action_text %}
+          <div class="button-wrap">
+            <a href="{{ action_url }}" class="button">{{ action_text }}</a>
+          </div>
+          {% endif %}
+
+          {% if closing_text %}
+          <p style="margin-top: 24px;">{{ closing_text }}</p>
+          {% endif %}
+
+          <p>
+            Regards,<br />
+            {{ app_name or "Cooperative Application" }} Team
+          </p>
+        </div>
+
+        <div class="footer">
+          <p>
+            This is an automated notification from
+            {{ app_name or "Cooperative Application" }}.
+          </p>
+          {% if support_email %}
+          <p>
+            For support, contact {{ support_email }}.
+          </p>
+          {% endif %}
+          <p>Please do not reply directly to this email.</p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html> 

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ app_name or "Cooperative Application" }} - OTP Verification</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #f4f6f8;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #1f2937;
+      }
+
+      .wrapper {
+        width: 100%;
+        background-color: #f4f6f8;
+        padding: 32px 16px;
+      }
+
+      .container {
+        max-width: 600px;
+        margin: 0 auto;
+        background: #ffffff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+      }
+
+      .header {
+        background: #0f766e;
+        color: #ffffff;
+        padding: 24px 32px;
+        text-align: center;
+      }
+
+      .header h1 {
+        margin: 0;
+        font-size: 24px;
+        line-height: 1.3;
+      }
+
+      .content {
+        padding: 32px;
+      }
+
+      .content p {
+        margin: 0 0 16px;
+        font-size: 15px;
+        line-height: 1.7;
+      }
+
+      .otp-box {
+        margin: 24px 0;
+        text-align: center;
+      }
+
+      .otp-code {
+        display: inline-block;
+        padding: 16px 28px;
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: 8px;
+        color: #0f172a;
+        background: #f8fafc;
+        border: 1px dashed #94a3b8;
+        border-radius: 10px;
+      }
+
+      .meta-box {
+        margin-top: 24px;
+        padding: 16px 18px;
+        background: #f8fafc;
+        border-left: 4px solid #0f766e;
+        border-radius: 8px;
+      }
+
+      .meta-box p {
+        margin: 0 0 10px;
+        font-size: 14px;
+      }
+
+      .meta-box p:last-child {
+        margin-bottom: 0;
+      }
+
+      .footer {
+        padding: 20px 32px 28px;
+        background: #f9fafb;
+        border-top: 1px solid #e5e7eb;
+      }
+
+      .footer p {
+        margin: 0 0 8px;
+        font-size: 12px;
+        line-height: 1.6;
+        color: #6b7280;
+      }
+
+      .footer p:last-child {
+        margin-bottom: 0;
+      }
+
+      @media only screen and (max-width: 600px) {
+        .content,
+        .header,
+        .footer {
+          padding-left: 20px;
+          padding-right: 20px;
+        }
+
+        .otp-code {
+          font-size: 26px;
+          letter-spacing: 5px;
+          padding: 14px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="container">
+        <div class="header">
+          <h1>{{ app_name or "Cooperative Application" }}</h1>
+        </div>
+
+        <div class="content">
+          <p>
+            Hello{% if recipient_name %} {{ recipient_name }}{% endif %},
+          </p>
+
+          <p>
+            We received a request to sign in to your account. Please use the
+            one-time password (OTP) below to complete your login.
+          </p>
+
+          <div class="otp-box">
+            <div class="otp-code">{{ otp_code }}</div>
+          </div>
+
+          <div class="meta-box">
+            <p>
+              <strong>Expires in:</strong>
+              {{ expiry_minutes or 5 }} minute(s)
+            </p>
+            {% if requested_at %}
+            <p>
+              <strong>Requested at:</strong> {{ requested_at }}
+            </p>
+            {% endif %}
+            {% if support_email %}
+            <p>
+              <strong>Need help?</strong> Contact {{ support_email }}
+            </p>
+            {% endif %}
+          </div>
+
+          <p style="margin-top: 24px;">
+            For your security, do not share this code with anyone.
+          </p>
+
+          <p>
+            If you did not request this login, you can safely ignore this email.
+          </p>
+
+          <p>
+            Regards,<br />
+            {{ app_name or "Cooperative Application" }} Team
+          </p>
+        </div>
+
+        <div class="footer">
+          <p>
+            This is an automated security message from
+            {{ app_name or "Cooperative Application" }}.
+          </p>
+          <p>
+            Please do not reply directly to this email.
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

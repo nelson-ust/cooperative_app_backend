@@ -1,0 +1,117 @@
+# ------------------------------
+# Python
+# ------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# ------------------------------
+# Virtual environments
+# ------------------------------
+.venv/
+venv/
+env/
+ENV/
+
+# ------------------------------
+# Environment files / secrets
+# ------------------------------
+.env
+.env.*
+!.env.example
+
+# ------------------------------
+# FastAPI / app runtime
+# ------------------------------
+*.log
+logs/
+tmp/
+temp/
+uploads/
+media/
+
+# ------------------------------
+# Database files
+# ------------------------------
+*.db
+*.sqlite3
+
+# ------------------------------
+# Testing / coverage
+# ------------------------------
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.dmypy.json
+.pyre/
+.ruff_cache/
+
+# ------------------------------
+# Type check / lint
+# ------------------------------
+.pytype/
+
+# ------------------------------
+# Jupyter
+# ------------------------------
+.ipynb_checkpoints/
+
+# ------------------------------
+# IDEs / editors
+# ------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ------------------------------
+# OS files
+# ------------------------------
+.DS_Store
+Thumbs.db
+
+# ------------------------------
+# Alembic / migrations
+# ------------------------------
+# Keep migration scripts in version control.
+# Ignore only Python cache inside migration folders.
+alembic/__pycache__/
+migrations/__pycache__/
+
+# ------------------------------
+# Node / frontend artifacts
+# ------------------------------
+node_modules/
+
+# ------------------------------
+# Docker
+# ------------------------------
+docker-compose.override.yml
+
+# ------------------------------
+# Generated files
+# ------------------------------
+*.bak
+*.tmp

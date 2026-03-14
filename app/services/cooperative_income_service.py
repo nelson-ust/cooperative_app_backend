@@ -1,0 +1,1 @@
+# app/services/cooperative_income_service.py
